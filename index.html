@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OISE – Kids Streetwear | Comfy sets for little legends</title>
+<meta name="description" content="OISE kids streetwear: oversized tees and wide-leg pants for little legends. Special offer ₹799 (regular ₹999). Order on WhatsApp.">
+<meta name="theme-color" content="#861829">
+<meta property="og:title" content="OISE – Kids Streetwear">
+<meta property="og:description" content="Comfy sets for little legends. Special offer ₹799. Order on WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="product-white-grey.jpg">
+<link rel="icon" href="oise-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  /* OISE colour theme – taken from the logo. Change here. */
+  :root{
+    --bg:#861829;          /* OISE maroon */
+    --bg-deep:#6A1120;     /* darker maroon for cards */
+    --card:#6A1120;
+    --card2:#7C1626;
+    --text:#fff;
+    --muted:#F0CFD4;
+    --accent:#FFE9C7;      /* warm cream accent */
+    --on-accent:#5A0E1B;
+    --wa:#25D366;
+    --err:#FFD1D1;
+    --radius:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{font-family:'Poppins',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+  img{display:block;max-width:100%}
+  button{font-family:inherit;cursor:pointer;border:0}
+  a{color:inherit}
+  .wrap{max-width:960px;margin:0 auto;padding:0 18px}
+  .view{display:none}
+  .view.active{display:block;animation:fade .35s both}
+  @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  /* Top bar */
+  .top{position:sticky;top:0;z-index:20;background:rgba(134,24,41,.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.14)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.35rem;letter-spacing:.14em;text-decoration:none}
+  .logo img{width:40px;height:40px;border-radius:10px}
+  .icon-btn{width:44px;height:44px;border-radius:50%;background:var(--wa);display:grid;place-items:center}
+  .icon-btn svg,.fab svg,.confirm svg{fill:#fff}
+  .icon-btn svg{width:24px;height:24px}
+
+  /* Hero */
+  .hero{padding:44px 0 36px;text-align:center}
+  .hero h1{font-size:clamp(2rem,8vw,3.4rem);font-weight:800;line-height:1.1}
+  .hero h1 span{color:var(--accent)}
+  .hero p{color:var(--muted);margin:14px auto 0;max-width:420px}
+  .offer-line{display:inline-block;margin-top:18px;padding:8px 18px;border-radius:99px;background:rgba(255,233,199,.14);color:var(--accent);font-weight:600;border:1px dashed var(--accent)}
+  .btn{display:inline-block;min-height:54px;padding:0 30px;border-radius:99px;font-weight:700;font-size:1rem;background:var(--accent);color:var(--on-accent);transition:transform .15s}
+  .btn:active{transform:scale(.96)}
+  .hero .btn{margin-top:24px;text-decoration:none;line-height:54px}
+
+  /* Collection */
+  h2.sec{font-size:1.6rem;font-weight:800;margin-bottom:18px}
+  .grid{display:grid;gap:22px;grid-template-columns:1fr}
+  @media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+  .card{background:var(--card);border-radius:var(--radius);overflow:hidden;transition:transform .25s,box-shadow .25s;animation:rise .6s both;cursor:pointer}
+  .card:nth-child(2){animation-delay:.1s}
+  .card:active{transform:scale(.97)}
+  @media(hover:hover){.card:hover{transform:translateY(-6px);box-shadow:0 14px 34px rgba(0,0,0,.35)}}
+  @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  .img{position:relative;aspect-ratio:4/5;background:var(--card2);overflow:hidden}
+  .img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+  .card:hover .img img{transform:scale(1.04)}
+  .badge{position:absolute;top:12px;left:12px;background:var(--accent);color:var(--on-accent);font-weight:800;font-size:.7rem;letter-spacing:.06em;padding:5px 12px;border-radius:99px;z-index:2}
+  .save{position:absolute;top:12px;right:12px;background:#fff;color:var(--bg);font-weight:700;font-size:.72rem;padding:5px 12px;border-radius:99px;z-index:2}
+  .info{padding:18px}
+  .info h3{font-size:1.2rem;font-weight:700}
+  .info p{color:var(--muted);font-size:.9rem;margin:4px 0 12px}
+  .price{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+  .price b{font-size:1.7rem;font-weight:800;color:var(--accent)}
+  .price s{color:var(--muted)}
+  .info .btn{width:100%;text-align:center}
+
+  /* Steps */
+  .steps{padding:50px 0 20px}
+  .step-list{display:grid;gap:14px}
+  @media(min-width:700px){.step-list{grid-template-columns:repeat(3,1fr)}}
+  .step{background:var(--card);border-radius:var(--radius);padding:20px;display:flex;gap:16px;align-items:center}
+  .step .n{flex:none;width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:800;display:grid;place-items:center;font-size:1.1rem}
+  .step b{display:block}
+  .step span{color:var(--muted);font-size:.85rem}
+
+  footer{margin-top:40px;padding:34px 0 120px;border-top:1px solid rgba(255,255,255,.14);text-align:center;color:var(--muted);font-size:.9rem}
+  footer a{color:var(--accent);text-decoration:none;font-weight:600}
+  footer .logo{justify-content:center;color:#fff;margin-bottom:10px}
+
+  /* ===== Mobile-first polish ===== */
+  html{-webkit-text-size-adjust:100%;overflow-x:hidden}
+  body{overflow-x:hidden;overscroll-behavior-y:none}
+  button,a.btn,.chip,.card{touch-action:manipulation}
+  .sheet{max-height:92dvh;overscroll-behavior:contain}
+  @media(max-width:480px){
+    .wrap{padding:0 14px}
+    .hero{padding:30px 0 26px}
+    .hero .btn,.offer-line{font-size:.95rem}
+    .hero .btn{display:block;margin:22px auto 0;max-width:320px}
+    .grid{gap:18px}
+    .info{padding:16px}
+    .pp h1{font-size:1.5rem}
+    .pp-img{aspect-ratio:3/4;margin:0 -14px;border-radius:0}   /* full-width photo on phones */
+    .arrow{width:34px;height:34px}
+    .chip{min-height:52px}
+    .orderbar .btn{padding:0 16px}
+    .sheet{padding-left:16px;padding-right:16px}
+  }
+  @media(hover:none){.arrow{display:none!important}}          /* swipe on touch screens, arrows only on desktop */
+  @media(max-width:340px){.chips{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+
+  /* Product page */
+  .pp{padding-bottom:130px}
+  .back{display:inline-flex;align-items:center;gap:6px;margin:14px 0;background:rgba(255,255,255,.12);color:#fff;padding:9px 16px;border-radius:99px;font-weight:600;font-size:.9rem}
+  .pp-grid{display:grid;gap:22px}
+  @media(min-width:760px){.pp-grid{grid-template-columns:1fr 1fr;align-items:start}}
+  .pp-img{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/5;background:var(--card2)}
+  .slides{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+  .slides::-webkit-scrollbar{display:none}
+  .slides img{flex:none;width:100%;height:100%;object-fit:cover;scroll-snap-align:center}
+  .arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:1.3rem;display:grid;place-items:center}
+  .arrow.prev{left:10px}.arrow.next{right:10px}
+  .dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:7px;z-index:3}
+  .dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.5);transition:all .25s}
+  .dots i.on{background:#fff;width:22px;border-radius:9px}
+  .fitlabel{position:absolute;bottom:30px;left:12px;z-index:3;background:rgba(0,0,0,.5);color:#fff;font-size:.72rem;font-weight:600;padding:4px 10px;border-radius:99px}
+  .pp h1{font-size:1.7rem;font-weight:800;line-height:1.2}
+  .pp .desc{color:var(--muted);margin:6px 0 12px}
+  .pp .price b{font-size:2rem}
+  .details{list-style:none;background:var(--card);border-radius:var(--radius);padding:8px 18px;margin:8px 0 6px}
+  .details li{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:.92rem;display:flex;gap:10px}
+  .details li:last-child{border:0}
+  .details li::before{content:"✓";color:var(--accent);font-weight:800}
+  label.l{display:block;font-size:.8rem;font-weight:600;color:var(--muted);margin:18px 0 8px;text-transform:uppercase;letter-spacing:.05em}
+  .chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .chip{min-height:50px;border-radius:14px;background:var(--card);color:#fff;font-weight:600;font-size:.95rem;border:2px solid rgba(255,255,255,.18);transition:all .18s}
+  .chip:active{transform:scale(.95)}
+  .chip.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent);transform:scale(1.03)}
+  .qty{display:flex;align-items:center;gap:6px}
+  .qty button{width:48px;height:48px;border-radius:14px;background:var(--card);color:#fff;font-size:1.5rem;font-weight:600}
+  .qty button:active{background:var(--accent);color:var(--on-accent)}
+  .qty output{min-width:50px;text-align:center;font-size:1.3rem;font-weight:700}
+  .errmsg{background:#fff;border-left:5px solid #d11;color:#b00000;border-radius:12px;padding:10px 14px;font-size:.88rem;font-weight:600;margin-top:16px;display:none}
+  .errmsg.show{display:block;animation:shake .4s}
+  @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+  /* Sticky order bar at bottom of product page */
+  .orderbar{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--bg-deep);border-top:1px solid rgba(255,255,255,.18);padding:12px 18px calc(12px + env(safe-area-inset-bottom));display:none}
+  .orderbar.show{display:block}
+  .orderbar .in{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:14px}
+  .orderbar .t small{display:block;color:var(--muted);font-size:.72rem;line-height:1}
+  .orderbar .t b{font-size:1.4rem;color:var(--accent);font-weight:800}
+  .orderbar .btn{flex:1;text-align:center}
+
+  /* Floating WhatsApp */
+  .fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:30;animation:pulse 2.4s infinite;transition:bottom .2s}
+  .fab svg{width:32px;height:32px}
+  body.has-bar .fab{bottom:calc(92px + env(safe-area-inset-bottom))}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+
+  /* Shipping form (bottom sheet) */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:50;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;display:flex;align-items:flex-end;justify-content:center}
+  .overlay.open{opacity:1;visibility:visible}
+  .sheet{width:100%;max-width:520px;max-height:94vh;overflow-y:auto;background:var(--card);border-radius:26px 26px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .38s cubic-bezier(.2,.9,.3,1)}
+  .overlay.open .sheet{transform:none}
+  @media(min-width:700px){.overlay{align-items:center}.sheet{border-radius:26px;transform:translateY(40px) scale(.95)}.overlay.open .sheet{transform:none}}
+  .grab{width:44px;height:5px;border-radius:9px;background:rgba(255,255,255,.3);margin:0 auto 14px}
+  .sel{display:flex;gap:14px;align-items:center;background:var(--card2);border-radius:16px;padding:10px;margin-bottom:6px;position:relative}
+  .sel .thumb{width:76px;height:76px;border-radius:12px;overflow:hidden;flex:none}
+  .sel img{width:100%;height:100%;object-fit:cover}
+  .sel b{display:block;padding-right:34px}
+  .sel .p{color:var(--accent);font-weight:700;font-size:.9rem}
+  .close{position:absolute;top:6px;right:8px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:1.2rem}
+  .sheet h2{font-size:1.15rem;margin:14px 0 0}
+  input,textarea{width:100%;font-family:inherit;font-size:1rem;color:#fff;background:var(--card2);border:2px solid rgba(255,255,255,.15);border-radius:14px;padding:13px 14px;outline:none;transition:border .2s}
+  input::placeholder,textarea::placeholder{color:#d9a9b0}
+  input:focus,textarea:focus{border-color:var(--accent)}
+  textarea{resize:none;min-height:80px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .bad{border-color:#fff!important;background:#9b2234!important}
+  .total{display:flex;justify-content:space-between;align-items:center;margin:18px 0 12px;font-weight:600}
+  .total b{font-size:1.6rem;color:var(--accent);font-weight:800}
+  .confirm{width:100%;min-height:58px;border-radius:99px;background:var(--wa);color:#fff;font-weight:700;font-size:1.05rem;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .15s}
+  .confirm:active{transform:scale(.97)}
+  .confirm svg{width:24px;height:24px}
+</style>
+</head>
+<body>
+
+<!-- ===== TOP BAR ===== -->
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#/" aria-label="OISE home"><img src="oise-logo.png" alt="OISE tortoise logo">OISE</a>
+    <a class="icon-btn" data-wa href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+      <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.8 1.2 2.1 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg>
+    </a>
+  </div>
+</header>
+
+<!-- ===== PAGE 1: HOME (hero + collection + how it works) ===== -->
+<main class="view active" id="home">
+  <section class="hero">
+    <div class="wrap">
+      <h1>OISE Kids Streetwear – <span>Comfy sets for little legends</span></h1>
+      <p>Oversized tees &amp; wide-leg pants with our little tortoise on every piece.</p>
+      <div class="offer-line">Special Offer ₹799 (Regular ₹999)</div><br>
+      <a class="btn" href="#collection">Shop Now</a>
+    </div>
+  </section>
+
+  <section id="collection">
+    <div class="wrap">
+      <h2 class="sec">The Collection</h2>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="steps">
+    <div class="wrap">
+      <h2 class="sec">How it works</h2>
+      <div class="step-list">
+        <div class="step"><div class="n">1</div><div><b>Choose your set</b><span>Tap a design you love</span></div></div>
+        <div class="step"><div class="n">2</div><div><b>Select the age</b><span>4–5 up to 10–12 years</span></div></div>
+        <div class="step"><div class="n">3</div><div><b>Confirm on WhatsApp</b><span>Add address &amp; send</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="logo"><img src="oise-logo.png" alt="">OISE</div>
+      <p>📞 +91 88910 32456</p> <!-- EDIT contact details -->
+      <p><a href="https://instagram.com/oise.in" target="_blank" rel="noopener">Instagram @oise.in</a></p> <!-- EDIT Instagram link -->
+      <p style="margin-top:10px;font-size:.8rem">© OISE Kids Streetwear</p>
+    </div>
+  </footer>
+</main>
+
+<!-- ===== PAGE 2: PRODUCT PAGE (filled by JS) ===== -->
+<main class="view pp" id="product">
+  <div class="wrap">
+    <button class="back" id="back">← Back to collection</button>
+    <div class="pp-grid">
+      <div class="pp-img"><span class="badge">SPECIAL OFFER</span><span class="save" id="pSave"></span>
+        <div class="slides" id="slides"></div>
+        <button class="arrow prev" id="prev" aria-label="Previous photo">‹</button>
+        <button class="arrow next" id="next" aria-label="Next photo">›</button>
+        <div class="dots" id="dots"></div>
+      </div>
+      <div>
+        <h1 id="pName"></h1>
+        <p class="desc" id="pDesc"></p>
+        <div class="price"><b id="pPrice"></b><s id="pOld"></s></div>
+        <ul class="details" id="pDetails"></ul>
+
+        <label class="l">Select age *</label>
+        <div class="chips" id="chips"></div>
+
+        <label class="l">Quantity</label>
+        <div class="qty">
+          <button type="button" id="minus" aria-label="Decrease">−</button>
+          <output id="qty">1</output>
+          <button type="button" id="plus" aria-label="Increase">+</button>
+        </div>
+        <div class="errmsg" id="ageErr" role="alert">⚠️ Please select an age before ordering.</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Sticky ORDER button at the bottom of the product page -->
+<div class="orderbar" id="orderbar">
+  <div class="in">
+    <div class="t"><small>Total</small><b id="barTotal"></b></div>
+    <button class="btn" id="orderBtn">Order Now</button>
+  </div>
+</div>
+
+<!-- Floating WhatsApp button -->
+<a class="fab" data-wa href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.8 1.2 2.1 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg>
+</a>
+
+<!-- ===== SHIPPING ADDRESS FORM (bottom sheet) ===== -->
+<div class="overlay" id="overlay" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Shipping details">
+    <div class="grab"></div>
+    <div class="sel">
+      <div class="thumb"><img id="mImg" alt=""></div>
+      <div><b id="mName"></b><span class="p" id="mSummary"></span></div>
+      <button class="close" id="close" aria-label="Close">✕</button>
+    </div>
+    <h2>Shipping details</h2>
+
+    <label class="l" for="fName">Customer Name *</label>
+    <input id="fName" autocomplete="name" placeholder="Your name">
+    <label class="l" for="fPhone">Phone Number *</label>
+    <input id="fPhone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit mobile number">
+    <label class="l" for="fAddr">Full Address *</label>
+    <textarea id="fAddr" autocomplete="street-address" placeholder="House no, street, area"></textarea>
+    <div class="row">
+      <div><label class="l" for="fCity">City</label><input id="fCity" autocomplete="address-level2" placeholder="City"></div>
+      <div><label class="l" for="fPin">Pincode</label><input id="fPin" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="6 digits"></div>
+    </div>
+
+    <div class="errmsg" id="err" role="alert"></div>
+
+    <div class="total"><span>Total</span><b id="total"></b></div>
+    <button class="confirm" id="confirm" type="button">
+      <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.8 1.2 2.1 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg>
+      Confirm Order on WhatsApp
+    </button>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   EDIT HERE
+   ============================================================ */
+
+// 1) YOUR WHATSAPP NUMBER – country code + number, digits only
+const WHATSAPP_NUMBER = "918891032456";
+
+// 2) PRODUCTS – add/edit items here.
+//    price / oldPrice = prices, image = photo file, details = bullet points on the product page
+const PRODUCTS = [
+  {
+    name: "White & Grey Set",
+    price: 799,
+    oldPrice: 999,
+    image: "product-white-grey.jpg",   // <- main photo (shown on the card)
+    images: ["product-white-grey.jpg", "white-grey-fit-1.jpg", "white-grey-fit-2.jpg"], // <- slider photos on product page (fit looks)
+    focus: "50% 50%",                   // which part of the photo to show when cropped
+    description: "White oversized t-shirt + grey wide-leg sweatpants, tortoise logo on both.",
+    details: [
+      "Premium quality soft cotton fabric, gentle on kids' skin",
+      "2-piece set: oversized t-shirt + wide-leg sweatpants",
+      "White tee with grey pants",
+      "Elastic waistband with side pockets",
+      "Tortoise logo on tee and pants",
+      "Available in ages 4–12 years"
+    ]
+  },
+  {
+    name: "Navy Blue Co-ord Set",
+    price: 799,
+    oldPrice: 999,
+    image: "product-navy.jpg",          // <- main photo (shown on the card)
+    images: ["product-navy.jpg", "navy-fit-1.jpg", "navy-fit-2.jpg"], // <- slider photos on product page (fit looks)
+    focus: "50% 62%",
+    description: "Navy t-shirt + navy wide-leg pants, tortoise logo on both.",
+    details: [
+      "Premium quality soft cotton fabric, gentle on kids' skin",
+      "2-piece co-ord set: t-shirt + wide-leg pants",
+      "Matching navy blue colour",
+      "Elastic waistband with side pockets",
+      "Tortoise logo on tee and pants",
+      "Available in ages 4–12 years"
+    ]
+  }
+];
+
+// 3) AGE OPTIONS
+const AGES = ["4-5 years", "6-7 years", "8-9 years", "10-12 years"];
+
+/* ============================================================
+   APP CODE (no need to edit below)
+   ============================================================ */
+const $ = id => document.getElementById(id);
+const rupee = n => "₹" + n.toLocaleString("en-IN");
+let current = null, age = null, qty = 1;
+
+// WhatsApp icons (top bar + floating) -> general chat
+document.querySelectorAll("[data-wa]").forEach(a => {
+  a.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello OISE! I have a question.")}`;
+});
+
+// ---- Home: render product cards ----
+$("grid").innerHTML = PRODUCTS.map((p, i) => `
+  <article class="card" data-i="${i}">
+    <div class="img">
+      <span class="badge">SPECIAL OFFER</span>
+      ${p.oldPrice > p.price ? `<span class="save">Save ${rupee(p.oldPrice - p.price)}</span>` : ""}
+      <img src="${p.image}" alt="${p.name}" loading="lazy" style="object-position:${p.focus || "50% 50%"}">
+    </div>
+    <div class="info">
+      <h3>${p.name}</h3>
+      <p>${p.description}</p>
+      <div class="price"><b>${rupee(p.price)}</b>${p.oldPrice ? `<s>${rupee(p.oldPrice)}</s>` : ""}</div>
+      <button class="btn" data-i="${i}">Select</button>
+    </div>
+  </article>`).join("");
+
+$("grid").addEventListener("click", e => {
+  const c = e.target.closest("[data-i]");
+  if (c) location.hash = "#/product/" + c.dataset.i;
+});
+
+// ---- Product page ----
+$("chips").innerHTML = AGES.map(a => `<button type="button" class="chip" data-age="${a}">${a}</button>`).join("");
+$("chips").addEventListener("click", e => {
+  const c = e.target.closest(".chip"); if (!c) return;
+  age = c.dataset.age;
+  document.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === c)); // exactly one selected
+  $("ageErr").classList.remove("show");
+});
+$("plus").onclick = () => { qty = Math.min(qty + 1, 20); updateTotal(); };
+$("minus").onclick = () => { qty = Math.max(qty - 1, 1); updateTotal(); };
+$("back").onclick = () => { location.hash = "#/"; };
+
+// Photo slider: swipe, arrows, dots
+const slides = $("slides");
+function slideBy(d) { slides.scrollBy({ left: d * slides.clientWidth }); }
+$("prev").onclick = () => slideBy(-1);
+$("next").onclick = () => slideBy(1);
+slides.addEventListener("scroll", () => {
+  const k = Math.round(slides.scrollLeft / slides.clientWidth);
+  document.querySelectorAll("#dots i").forEach((d, j) => d.classList.toggle("on", j === k));
+});
+
+function updateTotal() {
+  const t = rupee(current.price * qty);
+  $("qty").textContent = qty;
+  $("barTotal").textContent = t;
+  $("total").textContent = t;
+  $("mSummary").textContent = `${age || "—"} · Qty ${qty} · ${t}`;
+}
+
+function showProduct(i) {
+  current = PRODUCTS[i]; age = null; qty = 1;
+  document.querySelectorAll(".chip").forEach(x => x.classList.remove("on"));
+  $("ageErr").classList.remove("show");
+  const imgs = current.images || [current.image];
+  $("slides").innerHTML = imgs.map((s, k) =>
+    `<img src="${s}" alt="${current.name} – ${k ? "fit look " + k : "flat lay"}" style="object-position:${k ? "50% 35%" : (current.focus || "50% 50%")}">`).join("");
+  $("slides").scrollLeft = 0;
+  $("dots").innerHTML = imgs.map((_, k) => `<i class="${k ? "" : "on"}"></i>`).join("");
+  const multi = imgs.length > 1;
+  [$("prev"), $("next"), $("dots")].forEach(el => el.style.display = multi ? "" : "none");
+  $("pName").textContent = current.name;
+  $("pDesc").textContent = current.description;
+  $("pPrice").textContent = rupee(current.price);
+  $("pOld").textContent = current.oldPrice ? rupee(current.oldPrice) : "";
+  $("pSave").textContent = current.oldPrice > current.price ? "Save " + rupee(current.oldPrice - current.price) : "";
+  $("pSave").style.display = $("pSave").textContent ? "" : "none";
+  $("pDetails").innerHTML = (current.details || []).map(d => `<li>${d}</li>`).join("");
+  $("mImg").src = current.image; $("mName").textContent = current.name;
+  updateTotal();
+}
+
+// ---- Simple page routing (#/ = home, #/product/0 = product page) ----
+function route() {
+  const m = location.hash.match(/^#\/product\/(\d+)$/);
+  const isProduct = m && PRODUCTS[+m[1]];
+  closeModal();
+  if (isProduct) showProduct(+m[1]);
+  $("home").classList.toggle("active", !isProduct);
+  $("product").classList.toggle("active", !!isProduct);
+  $("orderbar").classList.toggle("show", !!isProduct);
+  document.body.classList.toggle("has-bar", !!isProduct);
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+if (location.hash.startsWith("#/product")) route();
+
+// ---- Order button -> shipping form ----
+$("orderBtn").onclick = () => {
+  if (!age) {
+    const e = $("ageErr"); e.classList.remove("show"); void e.offsetWidth; e.classList.add("show");
+    e.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  updateTotal();
+  clearErr();
+  ["fName","fPhone","fAddr","fPin"].forEach(id => $(id).classList.remove("bad"));
+  $("overlay").classList.add("open");
+  $("overlay").setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+};
+function closeModal() {
+  $("overlay").classList.remove("open");
+  $("overlay").setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+$("close").onclick = closeModal;
+$("overlay").addEventListener("click", e => { if (e.target === $("overlay")) closeModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+// Digits only for phone / pincode
+["fPhone","fPin"].forEach(id => $(id).addEventListener("input", e => {
+  e.target.value = e.target.value.replace(/\D/g, "");
+}));
+document.querySelectorAll("#overlay input,#overlay textarea").forEach(el =>
+  el.addEventListener("input", () => { el.classList.remove("bad"); clearErr(); }));
+
+function clearErr() { $("err").classList.remove("show"); }
+function showErr(msg) {
+  const el = $("err"); el.textContent = msg;
+  el.classList.remove("show"); void el.offsetWidth; el.classList.add("show");
+  el.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+// ---- Confirm: validate + send full details to WhatsApp ----
+$("confirm").onclick = () => {
+  const name = $("fName").value.trim(), phone = $("fPhone").value.trim(),
+        addr = $("fAddr").value.trim(), city = $("fCity").value.trim(), pin = $("fPin").value.trim();
+  const problems = [];
+  ["fName","fPhone","fAddr","fPin"].forEach(id => $(id).classList.remove("bad"));
+
+  if (!age) problems.push("select an age");
+  if (!name) { problems.push("enter your name"); $("fName").classList.add("bad"); }
+  if (!/^\d{10}$/.test(phone)) { problems.push(phone ? "enter a valid 10-digit phone number" : "enter your phone number"); $("fPhone").classList.add("bad"); }
+  if (!addr) { problems.push("enter your full address"); $("fAddr").classList.add("bad"); }
+  if (pin && !/^\d{6}$/.test(pin)) { problems.push("enter a valid 6-digit pincode"); $("fPin").classList.add("bad"); }
+
+  if (problems.length) { showErr("⚠️ Please " + problems.join(", ") + "."); return; }
+
+  const total = current.price * qty;
+  const fullAddr = [addr, city, pin].filter(Boolean).join(", ");
+  const msg =
+`Hello OISE! I would like to order:
+🛍️ Product: ${current.name}
+📏 Age: ${age}
+🔢 Quantity: ${qty}
+💰 Price: ₹${current.price} x ${qty} = ₹${total}
+👤 Name: ${name}
+📞 Phone: ${phone}
+📍 Address: ${fullAddr}
+Please confirm my order.`;
+
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+  closeModal();
+};
+</script>
+</body>
+</html>
