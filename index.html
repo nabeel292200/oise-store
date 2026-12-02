@@ -96,8 +96,9 @@
   footer .logo{justify-content:center;color:#fff;margin-bottom:10px}
 
   /* ===== Mobile-first polish ===== */
-  html{-webkit-text-size-adjust:100%;overflow-x:hidden}
-  body{overflow-x:hidden;overscroll-behavior-y:none}
+  html{-webkit-text-size-adjust:100%}
+  body{overflow-x:clip}   /* clip (not hidden) so vertical page scrolling is never blocked */
+  .slides{overscroll-behavior-x:contain;touch-action:pan-x pan-y}
   button,a.btn,.chip,.card{touch-action:manipulation}
   .sheet{max-height:92dvh;overscroll-behavior:contain}
   @media(max-width:480px){
