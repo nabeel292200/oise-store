@@ -30,7 +30,7 @@
     --err:#FFD1D1;
     --radius:24px;
     --maroon:#861829;      /* OISE logo maroon */
-    --serif:'Playfair Display',Georgia,serif;
+    --serif:'Poppins',system-ui,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   html{scroll-behavior:smooth}
@@ -224,7 +224,7 @@
   /* logo emblem inside the arch (no photo) */
   .arch{background:radial-gradient(circle at 50% 45%,#861829 0%,#861829 52%,#3d0a14 100%);display:grid;place-items:center}
   .arch img{width:92%;height:auto;aspect-ratio:1;object-fit:contain;margin-top:-6%;-webkit-mask-image:radial-gradient(circle closest-side,#000 62%,transparent 98%);mask-image:radial-gradient(circle closest-side,#000 62%,transparent 98%);animation:float 5s ease-in-out infinite}
-  .arch p{position:absolute;left:0;right:0;bottom:19%;text-align:center;font-family:var(--serif);font-style:italic;font-size:1.05rem;color:var(--accent)}
+  .arch p{position:absolute;left:0;right:0;bottom:19%;text-align:center;font-family:var(--serif);font-style:normal;font-size:1.05rem;color:var(--accent)}
   .hero-art::before{content:"";position:absolute;inset:14px 0 -14px 20px;border:1px solid rgba(233,210,164,.35);border-radius:999px 999px 30px 30px;z-index:-1}
   .mark{position:absolute;top:8%;right:-4px;width:58px;height:58px;border-radius:50%;border:2px solid rgba(233,210,164,.7);box-shadow:0 8px 20px rgba(0,0,0,.4);animation:float 4s ease-in-out infinite}
   @keyframes float{50%{transform:translateY(-8px)}}
